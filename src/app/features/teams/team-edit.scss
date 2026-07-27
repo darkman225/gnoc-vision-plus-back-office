@@ -1,0 +1,53 @@
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+
+  h1 {
+    margin: 0;
+  }
+}
+
+.team-card {
+  max-width: 480px;
+  margin-bottom: 20px;
+}
+
+.team-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.team-error {
+  color: var(--gvp-critical);
+  font-size: 13px;
+}
+
+.members-card {
+  max-width: 720px;
+}
+
+table {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.empty {
+  opacity: 0.6;
+  text-align: center;
+  padding: 12px;
+}
+
+.add-member-form {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}

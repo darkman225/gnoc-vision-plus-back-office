@@ -1,0 +1,90 @@
+<div class="dashboard">
+  <div class="stat-grid">
+    <div class="stat-tile" style="--stripe: var(--gvp-ok)">
+      <div class="stat-tile__label">Active accounts</div>
+      <div class="stat-tile__value">{{ activeCount() }}</div>
+      <div class="stat-tile__delta">All roles combined</div>
+    </div>
+    <div class="stat-tile" style="--stripe: var(--gvp-warn)">
+      <div class="stat-tile__label">Pending activations</div>
+      <div class="stat-tile__value">{{ pendingCount() }}</div>
+      <div class="stat-tile__delta">Link sent, password not yet set</div>
+    </div>
+    <div class="stat-tile" style="--stripe: var(--gvp-critical)">
+      <div class="stat-tile__label">Locked accounts</div>
+      <div class="stat-tile__value">{{ lockedCount() }}</div>
+      <div class="stat-tile__delta">After 6 failed login attempts</div>
+    </div>
+    <div class="stat-tile" style="--stripe: var(--gvp-accent)">
+      <div class="stat-tile__label">Events (24h)</div>
+      <div class="stat-tile__value">{{ criticalCount24h() }}</div>
+      <div class="stat-tile__delta">Logins, lockouts, changes</div>
+    </div>
+  </div>
+
+  <div class="dashboard__grid">
+    <div class="panel">
+      <div class="panel__head">
+        <h3>Recent activity</h3>
+        <a class="link-btn" routerLink="/history">View full history →</a>
+      </div>
+      <ul class="activity">
+        @for (entry of recentActivity(); track entry.id) {
+          <li>
+            <div class="activity__dot" [class]="'dot--' + (eventSeverity[entry.eventType] ?? 'info')"></div>
+            <div class="activity__body">
+              <div class="activity__title">{{ eventLabels[entry.eventType] ?? entry.eventType }}</div>
+              <div class="activity__meta">
+                @if (entry.userId) {
+                  <span class="mono">{{ entry.userId }}</span>
+                } @else {
+                  unknown account
+                }
+                · {{ entry.ip }}
+              </div>
+            </div>
+            <div class="activity__time">{{ entry.createdAt | date: 'short' }}</div>
+          </li>
+        }
+        @if (!loading() && recentActivity().length === 0) {
+          <li class="activity__empty">No recent activity.</li>
+        }
+      </ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>Accounts needing attention</h3>
+        @if (hasAttention()) {
+          <span class="pill pill--warn">{{ attentionList().length }}</span>
+        }
+      </div>
+      <ul class="attn-list">
+        @for (entry of attentionList(); track entry.user.id) {
+          <li>
+            <div class="avatar">{{ initialsOf(entry.user) }}</div>
+            <div class="attn-body">
+              <div class="attn-name">{{ entry.user.firstName }} {{ entry.user.lastName }}</div>
+              <div class="attn-sub mono">{{ entry.user.email }}</div>
+            </div>
+            @if (entry.reason === 'locked') {
+              <span class="pill pill--critical">Locked</span>
+            } @else {
+              <span class="pill pill--warn">Pending</span>
+            }
+          </li>
+        }
+        @if (!loading() && !hasAttention()) {
+          <li class="attn-empty">Nothing to report — all accounts are active.</li>
+        }
+      </ul>
+      <div class="panel__foot">
+        <a routerLink="/users" mat-stroked-button>Manage users</a>
+      </div>
+    </div>
+  </div>
+
+  @if (loadError()) {
+    <p class="dashboard__error">Could not load the dashboard. Please try again later.</p>
+  }
+</div>

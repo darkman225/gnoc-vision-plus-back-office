@@ -1,0 +1,309 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+// Design concept: a NOC ("control room") console rather than a generic admin
+// SaaS look — a signal-teal accent (cyan-family, closest Material 3 built-in
+// palette to it) instead of the default azure, plus a bespoke set of custom
+// tokens (--gvp-*) for pieces this app fully owns (the sidenav rail, stat
+// tiles, status pills, permission-matrix marks) that don't route through
+// Angular Material's own component theming.
+html {
+  height: 100%;
+  @include mat.theme((
+    color: (
+      primary: mat.$cyan-palette,
+      tertiary: mat.$blue-palette,
+      theme-type: light,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+
+  // Custom tokens — light (default).
+  --gvp-bg: #f3f5f7;
+  --gvp-surface: #ffffff;
+  --gvp-surface-2: #edf1f4;
+  --gvp-surface-3: #e3e9ed;
+  --gvp-border: #dce3e9;
+  --gvp-text: #16212c;
+  --gvp-text-dim: #5b6b7c;
+  --gvp-text-faint: #93a3b3;
+  --gvp-accent: #0e8074;
+  --gvp-on-accent: #ffffff;
+  --gvp-accent-soft: rgba(14, 128, 116, 0.12);
+  --gvp-ok: #16a34a;
+  --gvp-ok-soft: rgba(22, 163, 74, 0.12);
+  --gvp-warn: #b45309;
+  --gvp-warn-soft: rgba(180, 83, 9, 0.12);
+  --gvp-critical: #c4342f;
+  --gvp-critical-soft: rgba(196, 52, 47, 0.12);
+  --gvp-info: #2563aa;
+  --gvp-info-soft: rgba(37, 99, 170, 0.12);
+  // The rail stays a fixed dark "console" surface in both themes — a
+  // deliberate choice, not a light/dark gap: see shell.scss.
+  --gvp-rail-bg: #0d1520;
+  --gvp-rail-text: #c7d3de;
+  --gvp-rail-text-dim: #6d7f92;
+  --gvp-rail-active: #16222f;
+  --gvp-shadow: 0 1px 2px rgba(16, 30, 40, 0.06), 0 8px 24px -12px rgba(16, 30, 40, 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    @include mat.theme((
+      color: (
+        primary: mat.$cyan-palette,
+        tertiary: mat.$blue-palette,
+        theme-type: dark,
+      ),
+      typography: Roboto,
+      density: 0,
+    ));
+
+    --gvp-bg: #0b1119;
+    --gvp-surface: #121a24;
+    --gvp-surface-2: #182330;
+    --gvp-surface-3: #1f2b3a;
+    --gvp-border: #263444;
+    --gvp-text: #e6edf3;
+    --gvp-text-dim: #8b9aad;
+    --gvp-text-faint: #56677b;
+    --gvp-accent: #2fd9c4;
+    --gvp-on-accent: #06251f;
+    --gvp-accent-soft: rgba(47, 217, 196, 0.13);
+    --gvp-ok: #4ade80;
+    --gvp-ok-soft: rgba(74, 222, 128, 0.13);
+    --gvp-warn: #f5a623;
+    --gvp-warn-soft: rgba(245, 166, 35, 0.13);
+    --gvp-critical: #f0554f;
+    --gvp-critical-soft: rgba(240, 85, 79, 0.14);
+    --gvp-info: #5b9fe3;
+    --gvp-info-soft: rgba(91, 159, 227, 0.14);
+    --gvp-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -16px rgba(0, 0, 0, 0.6);
+  }
+}
+
+body {
+  // Defer to the user's OS/browser preference for light vs dark — both are
+  // fully themed (see the media query above), not just the default light.
+  color-scheme: light dark;
+
+  background-color: var(--gvp-bg);
+  color: var(--gvp-text);
+  font: var(--mat-sys-body-medium);
+
+  margin: 0;
+  height: 100%;
+}
+
+.full-width {
+  width: 100%;
+}
+
+// ---------------------------------------------------------------------------
+// Shared visual language used across feature screens (dashboard, users list,
+// permissions matrix, history, ...) — status pills, tag chips, avatars, stat
+// tiles, panels. Kept global (like .full-width above) so feature components
+// don't each reinvent the same badge/table styling.
+// ---------------------------------------------------------------------------
+
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--gvp-accent-soft);
+  color: var(--gvp-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex: none;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pill::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pill--ok { background: var(--gvp-ok-soft); color: var(--gvp-ok); }
+.pill--warn { background: var(--gvp-warn-soft); color: var(--gvp-warn); }
+.pill--critical { background: var(--gvp-critical-soft); color: var(--gvp-critical); }
+.pill--info { background: var(--gvp-info-soft); color: var(--gvp-info); }
+.pill--neutral { background: var(--gvp-surface-3); color: var(--gvp-text-dim); }
+
+.tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 650;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--gvp-surface-3);
+  color: var(--gvp-text-dim);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  letter-spacing: 0.02em;
+}
+
+.tag-row {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.panel {
+  background: var(--gvp-surface);
+  border: 1px solid var(--gvp-border);
+  border-radius: 12px;
+  box-shadow: var(--gvp-shadow);
+  overflow: hidden;
+}
+
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--gvp-border);
+}
+
+.panel__head h3 {
+  font-size: 13px;
+  font-weight: 650;
+  margin: 0;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.stat-tile {
+  background: var(--gvp-surface);
+  border: 1px solid var(--gvp-border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: var(--gvp-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-tile::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--stripe, var(--gvp-accent));
+}
+
+.stat-tile__label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gvp-text-dim);
+}
+
+.stat-tile__value {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 28px;
+  font-weight: 650;
+  margin-top: 6px;
+  letter-spacing: -0.02em;
+}
+
+.stat-tile__delta {
+  font-size: 11.5px;
+  margin-top: 5px;
+  color: var(--gvp-text-faint);
+}
+
+.stat-tile__delta.up { color: var(--gvp-ok); }
+.stat-tile__delta.down { color: var(--gvp-critical); }
+
+.mono {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gvp-text-faint);
+}
+
+.table-panel {
+  background: var(--gvp-surface);
+  border: 1px solid var(--gvp-border);
+  border-radius: 12px;
+  box-shadow: var(--gvp-shadow);
+  overflow: hidden;
+
+  table {
+    width: 100%;
+  }
+
+  th.mat-mdc-header-cell {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gvp-text-faint);
+  }
+}
+
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.user-cell__text {
+  min-width: 0;
+}
+
+.user-name {
+  font-weight: 600;
+  font-size: 12.8px;
+}
+
+.user-email {
+  font-size: 11.5px;
+  color: var(--gvp-text-dim);
+}
+
+.row-actions {
+  display: flex;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+.muted {
+  color: var(--gvp-text-faint);
+}

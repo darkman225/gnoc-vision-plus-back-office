@@ -1,0 +1,79 @@
+<div class="page-header">
+  <h1>Global configuration</h1>
+</div>
+
+<p class="hint">ADMIN only. Every change is historised in the audit log (contract §4).</p>
+
+@if (loading()) {
+  <p>Loading…</p>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="submit()" class="config-form">
+    <mat-card>
+      <mat-card-header><mat-card-title>Alert thresholds</mat-card-title></mat-card-header>
+      <mat-card-content class="grid">
+        <mat-form-field appearance="outline">
+          <mat-label>HC failure rate — warning (%)</mat-label>
+          <input matInput type="number" formControlName="hcFailureRateWarningPercent" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>HC failure rate — critical (%)</mat-label>
+          <input matInput type="number" formControlName="hcFailureRateCriticalPercent" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Consecutive failures before alert</mat-label>
+          <input matInput type="number" formControlName="consecutiveFailuresBeforeAlert" />
+        </mat-form-field>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-header><mat-card-title>Operations</mat-card-title></mat-card-header>
+      <mat-card-content class="grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Automatic HC frequency (minutes)</mat-label>
+          <input matInput type="number" formControlName="hcAutoFrequencyMinutes" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Log retention (days)</mat-label>
+          <input matInput type="number" formControlName="logRetentionDays" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Timezone</mat-label>
+          <input matInput formControlName="timezone" placeholder="Europe/Paris" />
+        </mat-form-field>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-header><mat-card-title>Password policy</mat-card-title></mat-card-header>
+      <mat-card-content class="grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Minimum length</mat-label>
+          <input matInput type="number" formControlName="minLength" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Forbid last N passwords</mat-label>
+          <input matInput type="number" formControlName="previousPasswordsForbidden" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Expiry (days, 0 = never)</mat-label>
+          <input matInput type="number" formControlName="expiryDays" />
+        </mat-form-field>
+      </mat-card-content>
+      <mat-card-content class="toggles">
+        <mat-slide-toggle formControlName="requireUppercase">Require uppercase</mat-slide-toggle>
+        <mat-slide-toggle formControlName="requireLowercase">Require lowercase</mat-slide-toggle>
+        <mat-slide-toggle formControlName="requireDigit">Require digit</mat-slide-toggle>
+        <mat-slide-toggle formControlName="requireSpecialChar">Require special character</mat-slide-toggle>
+      </mat-card-content>
+    </mat-card>
+
+    @if (errorMessage()) {
+      <p class="config-error">{{ errorMessage() }}</p>
+    }
+
+    <div class="actions">
+      <button mat-flat-button color="primary" type="submit" [disabled]="saving()">Save configuration</button>
+    </div>
+  </form>
+}

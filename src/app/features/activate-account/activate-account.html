@@ -1,0 +1,74 @@
+<div class="aa-page">
+  <mat-card class="aa-card">
+    <mat-card-header>
+      <mat-card-title>Activate your account</mat-card-title>
+      <mat-card-subtitle>GNOC Vision Plus — back-office</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (missingToken) {
+        <p class="aa-error">
+          This link is missing its activation token. Ask an administrator to resend your invitation.
+        </p>
+      } @else if (success()) {
+        <p class="aa-success">Account activated. Redirecting to sign in…</p>
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="submit()" class="aa-form">
+          <mat-form-field appearance="outline">
+            <mat-label>New password</mat-label>
+            <input matInput type="password" formControlName="newPassword" autocomplete="new-password" />
+          </mat-form-field>
+
+          <mat-list class="aa-rules" dense>
+            <mat-list-item>
+              <mat-icon [color]="newPasswordErrors?.['minLength'] ? 'warn' : 'primary'" matListItemIcon>
+                {{ newPasswordErrors?.['minLength'] ? 'radio_button_unchecked' : 'check_circle' }}
+              </mat-icon>
+              <span matListItemTitle>At least 12 characters</span>
+            </mat-list-item>
+            <mat-list-item>
+              <mat-icon [color]="newPasswordErrors?.['uppercase'] ? 'warn' : 'primary'" matListItemIcon>
+                {{ newPasswordErrors?.['uppercase'] ? 'radio_button_unchecked' : 'check_circle' }}
+              </mat-icon>
+              <span matListItemTitle>One uppercase letter</span>
+            </mat-list-item>
+            <mat-list-item>
+              <mat-icon [color]="newPasswordErrors?.['lowercase'] ? 'warn' : 'primary'" matListItemIcon>
+                {{ newPasswordErrors?.['lowercase'] ? 'radio_button_unchecked' : 'check_circle' }}
+              </mat-icon>
+              <span matListItemTitle>One lowercase letter</span>
+            </mat-list-item>
+            <mat-list-item>
+              <mat-icon [color]="newPasswordErrors?.['digit'] ? 'warn' : 'primary'" matListItemIcon>
+                {{ newPasswordErrors?.['digit'] ? 'radio_button_unchecked' : 'check_circle' }}
+              </mat-icon>
+              <span matListItemTitle>One digit</span>
+            </mat-list-item>
+            <mat-list-item>
+              <mat-icon [color]="newPasswordErrors?.['specialChar'] ? 'warn' : 'primary'" matListItemIcon>
+                {{ newPasswordErrors?.['specialChar'] ? 'radio_button_unchecked' : 'check_circle' }}
+              </mat-icon>
+              <span matListItemTitle>One special character</span>
+            </mat-list-item>
+          </mat-list>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Confirm new password</mat-label>
+            <input matInput type="password" formControlName="confirmPassword" autocomplete="new-password" />
+            @if (form.hasError('passwordMismatch') && form.controls.confirmPassword.touched) {
+              <mat-error>Passwords do not match</mat-error>
+            }
+          </mat-form-field>
+
+          @if (errorMessage()) {
+            <p class="aa-error">{{ errorMessage() }}</p>
+          }
+
+          <button mat-flat-button color="primary" type="submit" [disabled]="loading()">
+            Activate account
+          </button>
+        </form>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

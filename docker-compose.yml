@@ -1,0 +1,17 @@
+# Standalone compose file for this project alone — builds and serves the
+# back-office on its own (nginx, static build, see Dockerfile). It expects
+# the GNOC Vision Plus API reachable at the `apiBaseUrl` baked into the
+# production build (src/environments/environment.ts, currently
+# http://localhost:3000/api/v1) — run gnoc-vision-plus-backend separately
+# (its own docker-compose.yml) or use the root-level docker-compose.yml one
+# directory up, which includes this file alongside the backend's and the
+# other frontend's, and adds the startup-order dependency between them.
+services:
+  gnoc-vision-plus-back-office:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gnoc-vision-plus-back-office
+    restart: unless-stopped
+    ports:
+      - "4300:80"

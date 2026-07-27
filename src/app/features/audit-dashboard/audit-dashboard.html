@@ -1,0 +1,81 @@
+<div class="page-header">
+  <h1>Audit dashboard</h1>
+</div>
+
+@if (loading()) {
+  <p>Loading…</p>
+} @else {
+  <div class="cards-grid">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Suspicious login attempts</mat-card-title>
+        <mat-card-subtitle>Recent failed logins</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        @if (suspiciousLogins().length === 0) {
+          <p class="empty">None recorded.</p>
+        }
+        <mat-list dense>
+          @for (log of suspiciousLogins(); track log.id) {
+            <mat-list-item>
+              <mat-icon matListItemIcon color="warn">warning</mat-icon>
+              <span matListItemTitle>{{ log.userId || log.ip }}</span>
+              <span matListItemLine>{{ log.createdAt | date: 'short' }} — {{ log.ip }}</span>
+            </mat-list-item>
+          }
+        </mat-list>
+      </mat-card-content>
+      <mat-card-actions>
+        <a mat-button routerLink="/history/login">View login history</a>
+      </mat-card-actions>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Inactive accounts</mat-card-title>
+        <mat-card-subtitle>Accounts currently disabled</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        @if (inactiveAccounts().length === 0) {
+          <p class="empty">None.</p>
+        }
+        <mat-list dense>
+          @for (user of inactiveAccounts(); track user.id) {
+            <mat-list-item>
+              <mat-icon matListItemIcon>person_off</mat-icon>
+              <span matListItemTitle>{{ user.firstName }} {{ user.lastName }}</span>
+              <span matListItemLine>{{ user.email }}</span>
+            </mat-list-item>
+          }
+        </mat-list>
+      </mat-card-content>
+      <mat-card-actions>
+        <a mat-button routerLink="/users">View users</a>
+      </mat-card-actions>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Recent critical actions</mat-card-title>
+        <mat-card-subtitle>Account locks and admin changes</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        @if (criticalActions().length === 0) {
+          <p class="empty">None recorded.</p>
+        }
+        <mat-list dense>
+          @for (log of criticalActions(); track log.id) {
+            <mat-list-item>
+              <mat-icon matListItemIcon color="warn">shield</mat-icon>
+              <span matListItemTitle>{{ log.eventType }}</span>
+              <span matListItemLine>{{ log.createdAt | date: 'short' }} — {{ log.userId || 'system' }}</span>
+            </mat-list-item>
+          }
+        </mat-list>
+      </mat-card-content>
+      <mat-card-actions>
+        <a mat-button routerLink="/history/admin-changes">View admin changes</a>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+}

@@ -1,0 +1,67 @@
+<div class="page-header">
+  <div class="eyebrow">Governance</div>
+  <h1>Permissions matrix</h1>
+</div>
+
+<div class="note-card">
+  <mat-icon inline>info</mat-icon>
+  <div>
+    <strong>Database-administered, not hardcoded.</strong>
+    Check to grant or revoke a permission for a role. Click the scope pill to toggle
+    between <span class="mono">ALL</span> (whole organization) and <span class="mono">TEAM</span>
+    (own team only) — used for example for login history (contract §3).
+    Changes are saved immediately.
+  </div>
+</div>
+
+@if (loading()) {
+  <p class="loading-hint">Loading…</p>
+} @else {
+  @for (module of modules(); track module) {
+    <section class="module-section">
+      <div class="module-section__label">{{ module }}</div>
+      <div class="matrix-wrap">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th class="perm-col">Permission</th>
+              @for (role of roles; track role) {
+                <th [class.highlighted]="highlightedRole() === role">{{ role }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of rowsForModule(module); track row.permission.key) {
+              <tr>
+                <td class="perm-col">
+                  <div class="perm-label">{{ row.permission.label }}</div>
+                  <div class="perm-key mono">{{ row.permission.key }}</div>
+                </td>
+                @for (role of roles; track role) {
+                  <td [class.highlighted]="highlightedRole() === role" class="cell">
+                    <mat-checkbox
+                      [checked]="row.cells[role].granted"
+                      (change)="toggle(row, role, $event)"
+                    ></mat-checkbox>
+                    @if (row.cells[role].granted) {
+                      <button
+                        type="button"
+                        class="pill scope-pill"
+                        [class.pill--info]="row.cells[role].scope === 'ALL'"
+                        [class.pill--warn]="row.cells[role].scope === 'TEAM'"
+                        matTooltip="Click to toggle scope (ALL / TEAM)"
+                        (click)="toggleScope(row, role)"
+                      >
+                        {{ row.cells[role].scope === 'ALL' ? 'ALL' : 'TEAM' }}
+                      </button>
+                    }
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+}

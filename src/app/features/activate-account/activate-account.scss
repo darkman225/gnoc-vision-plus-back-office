@@ -1,0 +1,33 @@
+.aa-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mat-sys-surface-container);
+  padding: 32px 0;
+}
+
+.aa-card {
+  width: 100%;
+  max-width: 440px;
+}
+
+.aa-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.aa-rules {
+  margin: 4px 0;
+}
+
+.aa-error {
+  color: var(--gvp-critical);
+  font-size: 13px;
+}
+
+.aa-success {
+  color: var(--gvp-ok);
+  font-size: 13px;
+}

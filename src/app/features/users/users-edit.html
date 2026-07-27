@@ -1,0 +1,70 @@
+<div class="page-header">
+  <a mat-icon-button routerLink="/users"><mat-icon>arrow_back</mat-icon></a>
+  <div>
+    <div class="eyebrow">Identity</div>
+    <h1>Edit {{ userLabel() }}</h1>
+  </div>
+</div>
+
+@if (loading()) {
+  <p class="loading-hint">Loading…</p>
+} @else {
+  <mat-card class="edit-card">
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="submit()" class="edit-form">
+        <div class="row">
+          <mat-form-field appearance="outline">
+            <mat-label>Role</mat-label>
+            <mat-select formControlName="role">
+              @for (role of roles; track role) {
+                <mat-option [value]="role">{{ role }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Hierarchical status</mat-label>
+            <mat-select formControlName="status">
+              <mat-option [value]="null">None</mat-option>
+              @for (status of statuses; track status) {
+                <mat-option [value]="status">{{ status }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Services</mat-label>
+          <mat-select formControlName="services" multiple>
+            @for (service of services; track service) {
+              <mat-option [value]="service">{{ service }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Team</mat-label>
+          <mat-select formControlName="teamId">
+            <mat-option [value]="null">No team</mat-option>
+            @for (team of teams(); track team.id) {
+              <mat-option [value]="team.id">{{ team.name }} ({{ team.service }})</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-slide-toggle formControlName="canRunManualExecution">
+          Can run a manual execution (HC/BK)
+        </mat-slide-toggle>
+
+        @if (errorMessage()) {
+          <p class="edit-error">{{ errorMessage() }}</p>
+        }
+
+        <div class="actions">
+          <button mat-button type="button" (click)="cancel()">Cancel</button>
+          <button mat-flat-button color="primary" type="submit" [disabled]="submitting()">Save</button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+}

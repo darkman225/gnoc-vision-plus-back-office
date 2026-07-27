@@ -1,0 +1,95 @@
+<div class="page-header">
+  <a mat-icon-button routerLink="/teams"><mat-icon>arrow_back</mat-icon></a>
+  <h1>{{ isNew() ? 'New team' : 'Edit team' }}</h1>
+</div>
+
+<mat-card class="team-card">
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="submit()" class="team-form">
+      <mat-form-field appearance="outline">
+        <mat-label>Name</mat-label>
+        <input matInput formControlName="name" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Service</mat-label>
+        <mat-select formControlName="service">
+          @for (service of services; track service) {
+            <mat-option [value]="service">{{ service }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      @if (errorMessage()) {
+        <p class="team-error">{{ errorMessage() }}</p>
+      }
+
+      <div class="actions">
+        <button mat-flat-button color="primary" type="submit" [disabled]="submitting()">Save</button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
+
+@if (!isNew()) {
+  <mat-card class="members-card">
+    <mat-card-header>
+      <mat-card-title>Members</mat-card-title>
+      <mat-card-subtitle>Assign a hierarchical status (Manager / TL / Member) per member.</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <table mat-table [dataSource]="members()" class="mat-elevation-z1">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Name</th>
+          <td mat-cell *matCellDef="let member">{{ member.firstName }} {{ member.lastName }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let member">{{ member.status }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let member">
+            <button mat-icon-button *appHasPermission="'team.manage'" (click)="removeMember(member)" matTooltip="Remove from team">
+              <mat-icon>person_remove</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="memberColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: memberColumns"></tr>
+      </table>
+
+      @if (members().length === 0) {
+        <p class="empty">No members yet.</p>
+      }
+
+      <form [formGroup]="newMemberForm" (ngSubmit)="addMember()" class="add-member-form" *appHasPermission="'team.manage'">
+        <mat-form-field appearance="outline">
+          <mat-label>User</mat-label>
+          <mat-select formControlName="userId">
+            @for (user of availableUsers(); track user.id) {
+              <mat-option [value]="user.id">{{ user.firstName }} {{ user.lastName }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status">
+            @for (status of teamStatuses; track status) {
+              <mat-option [value]="status">{{ status }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <button mat-flat-button color="primary" type="submit">
+          <mat-icon>person_add</mat-icon>
+          Add
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+}

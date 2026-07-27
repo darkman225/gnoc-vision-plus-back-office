@@ -1,0 +1,14 @@
+.page-header h1 {
+  margin: 0 0 16px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.empty {
+  opacity: 0.6;
+  font-size: 13px;
+}

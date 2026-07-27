@@ -1,0 +1,98 @@
+<div class="shell" [class.shell--rail-collapsed]="!sidenavOpen()">
+  <nav class="rail" aria-label="Main navigation">
+    <div class="rail__brand">
+      <div class="rail__mark">GV</div>
+      <div class="rail__wordmark">GNOC Vision Plus<small>Back-office</small></div>
+    </div>
+
+    @for (group of menuGroups(); track group.name) {
+      <div class="rail__group">
+        <div class="rail__group-label">{{ group.name }}</div>
+        @for (item of group.items; track item.route) {
+          <a
+            class="rail__item"
+            [routerLink]="item.route"
+            routerLinkActive="is-active"
+          >
+            <mat-icon class="rail__icon">{{ item.icon }}</mat-icon>
+            {{ item.label }}
+          </a>
+        }
+      </div>
+    }
+
+    <div class="rail__spacer"></div>
+
+    <div class="rail__pulse">
+      <div class="rail__pulse-dot" [class.is-offline]="backendOnline() === false"></div>
+      <div class="rail__pulse-text">
+        <strong>
+          @if (backendOnline() === null) {
+            Checking…
+          } @else if (backendOnline()) {
+            Backend online
+          } @else {
+            Backend unreachable
+          }
+        </strong>
+        {{ serviceDomainCount }} service domains
+      </div>
+    </div>
+
+    <button class="rail__profile" [matMenuTriggerFor]="profileMenu" aria-label="Profile menu">
+      <div class="avatar avatar--on-rail">{{ initials() }}</div>
+      <div class="rail__profile-text">
+        @if (currentUser(); as user) {
+          <div class="rail__profile-name">{{ user.firstName }} {{ user.lastName }}</div>
+          <div class="rail__profile-role">{{ user.role }}</div>
+        }
+      </div>
+    </button>
+    <mat-menu #profileMenu="matMenu">
+      <button mat-menu-item routerLink="/change-password">
+        <mat-icon>lock_reset</mat-icon>
+        <span>Change password</span>
+      </button>
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Log out</span>
+      </button>
+    </mat-menu>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <button mat-icon-button class="topbar__menu-toggle" (click)="toggleSidenav()" aria-label="Show/hide navigation">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <span class="topbar__spacer"></span>
+
+      <span class="env-chip" [class]="'env-' + envLabel.toLowerCase()">{{ envLabel }}</span>
+
+      <button mat-icon-button class="icon-btn" [matMenuTriggerFor]="notifMenu" aria-label="Notifications">
+        <mat-icon [matBadge]="unreadCount() > 0 ? unreadCount() : null" matBadgeColor="warn" matBadgeSize="small">
+          notifications
+        </mat-icon>
+      </button>
+      <mat-menu #notifMenu="matMenu" class="notif-menu">
+        @if (notifications().length === 0) {
+          <div class="notif-empty" mat-menu-item disabled>No notifications</div>
+        }
+        @for (notification of notifications(); track notification.id) {
+          <button mat-menu-item (click)="markNotificationRead(notification.id)" [class.unread]="!notification.read">
+            <span class="notif-title">{{ notification.title }}</span>
+            <span class="pill" [class]="'pill--' + (notification.level === 'CRITICAL' ? 'critical' : notification.level === 'ALERT' ? 'warn' : 'info')">
+              {{ notification.level }}
+            </span>
+          </button>
+        }
+      </mat-menu>
+    </header>
+
+    <main class="shell-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

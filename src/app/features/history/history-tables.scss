@@ -1,0 +1,68 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+}
+
+.empty {
+  padding: 24px;
+  text-align: center;
+  opacity: 0.6;
+}
+
+.result-success {
+  color: var(--gvp-ok);
+  font-weight: 600;
+}
+
+.result-failed {
+  color: var(--gvp-critical);
+  font-weight: 600;
+}
+
+.diff-block {
+  display: flex;
+  gap: 16px;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+.diff-before,
+.diff-after {
+  flex: 1;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+.diff-before {
+  background: var(--gvp-critical-soft);
+}
+
+.diff-after {
+  background: var(--gvp-ok-soft);
+}
+
+.detail-row td {
+  border-bottom: none;
+  padding: 0 16px;
+}
+
+.detail-row-collapsed {
+  height: 0;
+
+  td {
+    padding: 0;
+    border: none;
+  }
+}
