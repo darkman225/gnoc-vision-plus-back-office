@@ -28,7 +28,7 @@ describe('authInterceptor', () => {
   let http: HttpClient;
   let httpMock: HttpTestingController;
   let authService: MockAuthService;
-  let router: { navigate: ReturnType<typeof vi.fn> };
+  let router: { navigate: ReturnType<typeof vi.fn>; url: string };
 
   beforeEach(() => {
     authService = {
@@ -36,7 +36,7 @@ describe('authInterceptor', () => {
       refresh: vi.fn(),
       clearSession: vi.fn(),
     };
-    router = { navigate: vi.fn() };
+    router = { navigate: vi.fn(), url: '/users' };
 
     TestBed.configureTestingModule({
       providers: [
@@ -146,6 +146,8 @@ describe('authInterceptor', () => {
     expect(errorA).toBeTruthy();
     expect(errorB).toBeTruthy();
     expect(authService.clearSession).toHaveBeenCalledTimes(1);
-    expect(router.navigate).toHaveBeenCalledWith(['/login']);
+    expect(router.navigate).toHaveBeenCalledWith(['/login'], {
+      queryParams: { sessionExpired: '1', returnUrl: '/users' },
+    });
   });
 });

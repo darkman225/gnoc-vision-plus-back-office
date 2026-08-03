@@ -6,6 +6,10 @@
     </mat-card-header>
 
     <mat-card-content>
+      @if (sessionExpired) {
+        <p class="login-notice">Your session expired after a period of inactivity. Please sign in again.</p>
+      }
+
       <form [formGroup]="form" (ngSubmit)="submit()" class="login-form">
         <mat-form-field appearance="outline">
           <mat-label>Professional email</mat-label>

@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
 import { environment } from '../../../environments/environment';
 import { ServiceDomain } from '../models';
 import { AuthService } from '../auth/auth.service';
+import { InactivityService } from '../auth/inactivity.service';
 import { PermissionService } from '../permissions/permission.service';
 import { MenuItem, MENU_ITEMS } from './menu-config';
 import { NotificationBellService } from './notification-bell.service';
@@ -41,6 +42,7 @@ interface MenuGroup {
 export class Shell implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly permissionService = inject(PermissionService);
+  private readonly inactivityService = inject(InactivityService);
   private readonly notificationBell = inject(NotificationBellService);
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
@@ -79,6 +81,7 @@ export class Shell implements OnInit {
   });
 
   ngOnInit(): void {
+    this.inactivityService.start();
     this.notificationBell.refresh().subscribe({ error: () => undefined });
 
     this.http

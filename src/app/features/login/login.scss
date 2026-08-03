@@ -26,3 +26,12 @@
   font-size: 13px;
   margin: 0 0 4px;
 }
+
+.login-notice {
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin: 0 0 12px;
+}

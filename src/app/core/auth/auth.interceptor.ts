@@ -63,7 +63,12 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
               isRefreshing = false;
               refreshComplete$.next(null);
               auth.clearSession();
-              router.navigate(['/login']);
+              // Same treatment as InactivityService's timeout redirect: say
+              // why (sessionExpired banner) and remember where the user was
+              // (returnUrl), instead of silently dropping them at /login.
+              router.navigate(['/login'], {
+                queryParams: { sessionExpired: '1', returnUrl: router.url },
+              });
               return throwError(() => refreshError);
             }),
           );

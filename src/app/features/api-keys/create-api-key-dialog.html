@@ -1,0 +1,49 @@
+@if (!created()) {
+  <h2 mat-dialog-title>New API key</h2>
+  <mat-dialog-content>
+    <form [formGroup]="form" (ngSubmit)="submit()" class="key-form">
+      <mat-form-field appearance="outline">
+        <mat-label>Name</mat-label>
+        <input matInput formControlName="name" placeholder="backup-script-server1" />
+        <mat-hint>Identifies which script/server this key belongs to.</mat-hint>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Scopes</mat-label>
+        <mat-select formControlName="scopes" multiple>
+          @for (scope of knownScopes; track scope) {
+            <mat-option [value]="scope">{{ scope }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      @if (errorMessage()) {
+        <p class="key-error">{{ errorMessage() }}</p>
+      }
+    </form>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button [mat-dialog-close]="false">Cancel</button>
+    <button mat-flat-button color="primary" [disabled]="submitting()" (click)="submit()">Create</button>
+  </mat-dialog-actions>
+} @else {
+  <h2 mat-dialog-title>API key created</h2>
+  <mat-dialog-content>
+    <p class="key-warning">
+      <mat-icon>warning</mat-icon>
+      This key is shown only once. Copy it now — it cannot be retrieved again, only revoked and replaced.
+    </p>
+    <div class="key-value">
+      <code>{{ created()!.rawKey }}</code>
+      <button mat-icon-button (click)="copyKey()" matTooltip="Copy to clipboard">
+        <mat-icon>content_copy</mat-icon>
+      </button>
+    </div>
+    <p class="key-hint">
+      Configure it in the script as an <code>Authorization: Bearer &lt;key&gt;</code> header.
+    </p>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-flat-button color="primary" (click)="done()">Done</button>
+  </mat-dialog-actions>
+}

@@ -59,6 +59,16 @@ export const routes: Routes = [
         canActivate: [permissionGuard('config.global.update')],
       },
       {
+        path: 'countries',
+        loadChildren: () => import('./features/countries/countries.routes').then((m) => m.COUNTRIES_ROUTES),
+        canActivate: [permissionGuard('country.manage')],
+      },
+      {
+        path: 'api-keys',
+        loadChildren: () => import('./features/api-keys/api-keys.routes').then((m) => m.API_KEYS_ROUTES),
+        canActivate: [permissionGuard('apikey.manage')],
+      },
+      {
         path: 'audit-dashboard',
         loadChildren: () =>
           import('./features/audit-dashboard/audit-dashboard.routes').then((m) => m.AUDIT_DASHBOARD_ROUTES),

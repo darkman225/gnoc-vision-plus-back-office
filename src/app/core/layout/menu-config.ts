@@ -39,6 +39,13 @@ export const MENU_ITEMS: MenuItem[] = [
     permission: 'config.global.update',
     group: 'Governance',
   },
+  {
+    label: 'Countries',
+    icon: 'public',
+    route: '/countries',
+    permission: 'country.manage',
+    group: 'Governance',
+  },
 
   { label: 'History', icon: 'history', route: '/history', permission: 'history.login.view', group: 'Monitoring' },
   {
@@ -47,5 +54,13 @@ export const MENU_ITEMS: MenuItem[] = [
     route: '/audit-dashboard',
     permission: 'audit.dashboard.view',
     group: 'Monitoring',
+  },
+
+  {
+    label: 'API keys',
+    icon: 'vpn_key',
+    route: '/api-keys',
+    permission: 'apikey.manage',
+    group: 'Automation',
   },
 ];

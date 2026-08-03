@@ -33,6 +33,7 @@ export class Login {
   readonly envLabel = environment.envLabel;
   readonly loading = signal(false);
   readonly errorMessage = signal<string | null>(null);
+  readonly sessionExpired = this.route.snapshot.queryParamMap.get('sessionExpired') === '1';
 
   readonly form = this.fb.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
@@ -58,8 +59,8 @@ export class Login {
         // Permissions are loaded by permissionsLoadedGuard on the first
         // navigation into the authenticated area (Shell's parent route) —
         // no need to duplicate that call here.
-        const redirectTo = this.route.snapshot.queryParamMap.get('redirectTo');
-        this.router.navigateByUrl(redirectTo || '/users');
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+        this.router.navigateByUrl(returnUrl && returnUrl !== '/login' ? returnUrl : '/users');
       },
       error: (error: HttpErrorResponse) => {
         this.loading.set(false);
